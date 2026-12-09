@@ -5,7 +5,6 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 ## 목차
 
 - [프로젝트 개요](#프로젝트-개요)
-- [팀 구성과 역할](#팀-구성과-역할)
 - [프로젝트 요약](#프로젝트-요약)
 - [사용 기술](#사용-기술)
 - [클래스 구조 UML](#클래스-구조-uml)
@@ -29,17 +28,6 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 | 대상 플랫폼 | Windows |
 | 시연 영상 | [YouTube](https://www.youtube.com/watch?v=iBa4doPBSXI) |
 | 실행 파일 | [Google Drive](https://drive.google.com/file/d/1tmAbgV77TfjLUCJOEMOyjTgP3fa2sdRQ/view?usp=drive_link) |
-
-## 팀 구성과 역할
-
-4명이 아래처럼 나눠 맡았습니다. 이 문서의 [담당 기능 상세](#담당-기능-상세)는 그중 제가 맡은 부분만 다룹니다.
-
-| 담당 | 영역 |
-| --- | --- |
-| **본인** | 플레이어 이동·조준·파쿠르·근접 공격, 입력-Ability 연결, Ability System·Attribute·Gameplay Effect, 퀘스트 상태 |
-| 팀원 A | 적 AI와 Behavior Tree, C4·맵 오브젝트 |
-| 팀원 B | 아이템·무기·발사체, 무기 Ability, 인벤토리와 아이템 UI |
-| 팀원 C | HUD와 위젯, 인벤토리 UI |
 
 ## 프로젝트 요약
 
