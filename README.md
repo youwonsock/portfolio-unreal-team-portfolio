@@ -5,6 +5,7 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 ## 목차
 
 - [프로젝트 개요](#프로젝트-개요)
+- [팀 구성과 담당](#팀-구성과-담당)
 - [프로젝트 요약](#프로젝트-요약)
 - [사용 기술](#사용-기술)
 - [클래스 구조 UML](#클래스-구조-uml)
@@ -15,18 +16,30 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 
 | 항목 | 내용 |
 | --- | --- |
-| 프로젝트 형태 | 팀 프로젝트 |
+| 프로젝트 형태 | 팀 프로젝트 — 4명 (커밋 작성자 기준) |
+| 내 기여 | 개발 기간의 커밋 276개 중 98개, 약 36% (병합 커밋 제외) |
 | 담당 개발자 | 유원석 (You Won Sock) |
 | GitHub | [youwonsock](https://github.com/youwonsock) |
 | 이메일 | qazwsx233434@gmail.com |
-| 개발 기간 | 2024.02 ~ 2024.04 |
+| 개발 기간 | 2024.01 ~ 2024.03 (커밋 이력 기준, 2024.05에 문서 정리) |
 | 프로젝트 목적 | GAS 기반 TPS 캐릭터 액션·전투 시스템 설계 및 팀 단위 게임 제작 |
-| 담당 영역 | 플레이어 이동·조준·파쿠르, 입력-어빌리티 연결, Ability System·Attribute·Gameplay Effect |
+| 담당 영역 | 플레이어 이동·조준·파쿠르·근접 공격, 입력-어빌리티 연결, Ability System·Attribute·Gameplay Effect, 퀘스트 상태 |
 | 개발 언어 | C++, Blueprint |
 | 게임 엔진 | Unreal Engine 5.3 |
 | 대상 플랫폼 | Windows |
 | 시연 영상 | [YouTube](https://www.youtube.com/watch?v=iBa4doPBSXI) |
 | 실행 파일 | [Google Drive](https://drive.google.com/file/d/1tmAbgV77TfjLUCJOEMOyjTgP3fa2sdRQ/view?usp=drive_link) |
+
+## 팀 구성과 담당
+
+아래 표는 `Source/` 파일별 커밋 작성자를 기준으로 정리했습니다. 이 문서의 [담당 기능 상세](#담당-기능-상세)는 첫 줄의 제 담당 영역만 다룹니다.
+
+| 담당자 | 주요 영역 | 대표 코드 |
+| --- | --- | --- |
+| **본인** | 플레이어, 캐릭터 Ability, 입력-Ability 연결, ASC·AttributeSet·Effect Actor, 퀘스트 상태 | `BTS_Player`, `BTS_Character*` Ability, `BTS_InputComponent`, `BTS_AttributeSet` |
+| 팀원 A | 적 AI와 Behavior Tree, C4·맵 오브젝트 | `BTSAIController`, `BTSEnemyBase`, `BTS_C4` |
+| 팀원 B | 아이템·무기·발사체, 무기 Ability, 인벤토리와 아이템 UI | `BTS_Weapon`, `BTS_GA_Weapon_Shoot`, `BTS_Item`, `BTS_InventoryComponent` |
+| 팀원 C | HUD와 위젯, 인벤토리 UI | `BTS_PlayerHUD`, `BTS_OverlayWidgetController` |
 
 ## 프로젝트 요약
 
@@ -37,7 +50,7 @@ Brutal Takedown Squad는 캐릭터 이동, 조준, 사격, 파쿠르와 상호�
 1. `UBTS_InputConfig`가 `InputAction`과 Gameplay Tag의 대응 관계를 데이터로 보관합니다.
 2. `UBTS_InputComponent`와 `ABTS_PlayerController`가 입력의 Started·Triggered·Completed 상태를 ASC에 전달합니다.
 3. `UBTS_AbilitySystemComponent`가 입력 Tag와 일치하는 Ability를 찾아 활성화하거나 입력 상태를 갱신합니다.
-4. Sprint, Crouch/Slide, ADS, Jump/Mantle 등의 Ability가 실행 조건·비용·종료 처리를 각각 관리합니다.
+4. Sprint, Crouch/Slide, ADS, Jump/Mantle, Melee Attack Ability가 실행 조건·비용·종료 처리를 각각 관리합니다.
 5. `UBTS_AttributeSet`이 체력·스태미나·방어력·탄약과 피해 계산을 처리하고 네트워크에 주요 Attribute를 복제합니다.
 6. `ABTS_EffectActor`가 Instant·Duration·Infinite Gameplay Effect의 적용과 제거를 공통화합니다.
 
@@ -150,30 +163,31 @@ for (FGameplayAbilitySpec& AbilitySpec : GetActivatableAbilities())
 - Crouch 입력 시 현재 속도에 따라 일반 Crouch와 Slide를 분기합니다.
 - Slide Montage의 완료·중단·취소 이벤트에서 이동 속도와 조준 가능 상태를 복원합니다.
 
-![걷기](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/a144333b-6b29-4b5b-84c0-d380fec51dee)
+![카메라 방향 기준 걷기](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/a144333b-6b29-4b5b-84c0-d380fec51dee)
 
-![달리기](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/dea5a989-ca5e-4193-9288-8a2218dcebbc)
+![Sprint Ability로 달리기](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/dea5a989-ca5e-4193-9288-8a2218dcebbc)
 
-![앉아서 이동](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/e5daa4d4-8d07-4e1b-8b6a-736f58d7917b)
+![Crouch 상태 이동](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/e5daa4d4-8d07-4e1b-8b6a-736f58d7917b)
 
-![슬라이딩](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/618e5ddc-009d-4bf4-9009-d591783cfa51)
+![달리는 중 Crouch 입력으로 Slide](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/618e5ddc-009d-4bf4-9009-d591783cfa51)
 
-### 조준 및 전투 Ability
+### 조준과 근접 공격 Ability
 
 **목적**
 
-조준, 사격, 재장전과 근접 공격의 실행 조건을 Ability로 분리해 다른 이동 상태와 충돌하지 않도록 합니다.
+조준과 근접 공격의 실행 조건을 Ability로 분리해 다른 이동 상태와 충돌하지 않게 합니다.
 
 **핵심 구현**
 
 - ADS Ability가 캐릭터의 조준 가능 상태를 확인한 뒤 Blueprint 카메라·UI 연출을 실행합니다.
-- Shoot·Reload·Melee Attack을 별도 Ability로 분리해 입력과 실행 조건을 독립적으로 관리합니다.
-- Sprint·Slide·Mantle 실행 중에는 조준 가능 상태를 변경해 동시에 실행되면 안 되는 행동을 제한합니다.
-- 입력 해제와 Ability 취소 경로에서 조준·전투 상태를 정리합니다.
+- Melee Attack Ability는 `CommitAbility`가 성공한 뒤에만 공격을 시작하고, 입력을 떼면 취소 경로로 정리합니다.
+- Sprint·Slide·Mantle 실행 중에는 조준 가능 상태를 바꿔, 함께 실행되면 안 되는 행동을 막습니다.
 
-![조준](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/cc2e49ec-20d3-4e13-88b8-2d24399e2191)
+사격과 재장전은 팀원이 무기 쪽 Ability(`BTS_GA_Weapon_Shoot` 등)로 구현했습니다. 캐릭터 쪽 `BTS_CharacterShoot`와 `BTS_CharacterReload`는 입력을 받는 틀만 있고 무기 호출은 연결하지 않았습니다.
 
-#### 핵심 코드 — 조준 조건과 무기 Ability 등록
+![조준 상태로 전환하는 장면](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/cc2e49ec-20d3-4e13-88b8-2d24399e2191)
+
+#### 핵심 코드 — 조준 조건 검사
 
 ```cpp
 // ADS는 상위 Ability 조건과 캐릭터의 조준 가능 상태를 함께 검사
@@ -190,23 +204,9 @@ bool UBTS_CharacterADS::CanActivateAbility(
 
     return Player->GetIsAimable_Implementation();
 }
-
-// 무기 획득 시 주·보조 전투 Ability를 플레이어 ASC에 등록
-void ABTS_Weapon::WhenPickUpThisItem(UAbilitySystemComponent* RawASC)
-{
-    Super::WhenPickUpThisItem(RawASC);
-
-    UBTS_AbilitySystemComponent* ASC =
-        CastChecked<UBTS_AbilitySystemComponent>(RawASC);
-
-    TArray<TSubclassOf<UGameplayAbility>> AbilityClasses;
-    AbilityClasses.Add(PrimaryAbilityClass);
-    AbilityClasses.Add(SecondaryAbilityClass);
-    ASC->AddCharacterAbilities(AbilityClasses);
-}
 ```
 
-전체 구현은 [`BTS_CharacterADS.cpp`](Source/BrutalTakedownSquad/Private/AbilitySystem/Ability/Character/BTS_CharacterADS.cpp)와 [`BTS_Weapon.cpp`](Source/BrutalTakedownSquad/Private/Actor/Item/BTS_Weapon.cpp)에서 확인할 수 있습니다.
+전체 구현은 [`BTS_CharacterADS.cpp`](Source/BrutalTakedownSquad/Private/AbilitySystem/Ability/Character/BTS_CharacterADS.cpp)와 [`BTS_CharacterMeleeAttack.cpp`](Source/BrutalTakedownSquad/Private/AbilitySystem/Ability/Character/BTS_CharacterMeleeAttack.cpp)에 있습니다.
 
 ### Jump 및 Mantle
 
@@ -221,9 +221,9 @@ void ABTS_Weapon::WhenPickUpThisItem(UAbilitySystemComponent* RawASC)
 - Mantle 중 Collision과 Movement Mode를 전환하고 Montage 종료 시 원래 상태를 복원합니다.
 - 장애물이 없으면 일반 Jump를 실행하고 짧은 대기 후 Ability를 종료합니다.
 
-![점프](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/2a7d2df4-99dd-4259-aae4-e5e29fcc8ae6)
+![장애물이 없을 때의 일반 Jump](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/2a7d2df4-99dd-4259-aae4-e5e29fcc8ae6)
 
-![Mantle](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/eefdfda5-3ca6-401d-83f3-1bc85b902d65)
+![장애물 높이에 맞춘 Mantle](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/eefdfda5-3ca6-401d-83f3-1bc85b902d65)
 
 ### Ability System 및 Attribute
 
@@ -239,7 +239,7 @@ void ABTS_Weapon::WhenPickUpThisItem(UAbilitySystemComponent* RawASC)
 - `PreAttributeChange`와 `PostGameplayEffectExecute`에서 값 범위, 방어력, 피해와 탄약을 처리합니다.
 - 피해 적용 후 생존 여부에 따라 Hit React Ability 또는 사망 처리를 실행합니다.
 
-![Ability System](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/348a5ab7-a7fe-40ee-ad3f-84e1ee59b798)
+![Ability 부여와 Attribute 변화](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/348a5ab7-a7fe-40ee-ad3f-84e1ee59b798)
 
 ### Gameplay Effect 공통 처리
 
@@ -254,7 +254,7 @@ void ABTS_Weapon::WhenPickUpThisItem(UAbilitySystemComponent* RawASC)
 - `SetByCaller` Tag와 Magnitude Map으로 런타임 수치를 Effect Spec에 전달합니다.
 - Infinite Effect의 Handle을 보관하고 대상과 Effect 클래스가 일치하는 활성 Effect를 제거합니다.
 
-![Gameplay Effect](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/b58af28a-b3c8-43c2-b6f0-513f01a6ef8d)
+![Effect Actor로 Gameplay Effect 적용](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/b58af28a-b3c8-43c2-b6f0-513f01a6ef8d)
 
 ## 빌드 및 실행
 
