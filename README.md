@@ -15,14 +15,14 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 
 | 항목 | 내용 |
 | --- | --- |
-| 프로젝트 형태 | 팀 프로젝트 — 4명 |
+| 개발 형태 | 팀 프로젝트 — 개발자 4명 |
+| 내 역할 | 플레이어 이동·조준·파쿠르·근접 공격, 입력-Ability 연결, Ability System·Attribute·Gameplay Effect |
 | 내 기여 | 개발 기간의 커밋 276개 중 98개, 약 36% (병합 커밋 제외) |
 | 담당 개발자 | 유원석 (You Won Sock) |
 | GitHub | [youwonsock](https://github.com/youwonsock) |
 | 이메일 | qazwsx233434@gmail.com |
 | 개발 기간 | 2024.01 ~ 2024.03 (커밋 이력 기준, 2024.05에 문서 정리) |
 | 프로젝트 목적 | GAS 기반 TPS 캐릭터 액션·전투 시스템 설계 및 팀 단위 게임 제작 |
-| 담당 영역 | 플레이어 이동·조준·파쿠르·근접 공격, 입력-어빌리티 연결, Ability System·Attribute·Gameplay Effect, 퀘스트 상태 |
 | 개발 언어 | C++, Blueprint |
 | 게임 엔진 | Unreal Engine 5.3 |
 | 대상 플랫폼 | Windows |
