@@ -5,7 +5,7 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 ## 목차
 
 - [프로젝트 개요](#프로젝트-개요)
-- [팀 구성과 담당](#팀-구성과-담당)
+- [팀 구성과 역할](#팀-구성과-역할)
 - [프로젝트 요약](#프로젝트-요약)
 - [사용 기술](#사용-기술)
 - [클래스 구조 UML](#클래스-구조-uml)
@@ -16,7 +16,7 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 
 | 항목 | 내용 |
 | --- | --- |
-| 프로젝트 형태 | 팀 프로젝트 — 4명 (커밋 작성자 기준) |
+| 프로젝트 형태 | 팀 프로젝트 — 4명 |
 | 내 기여 | 개발 기간의 커밋 276개 중 98개, 약 36% (병합 커밋 제외) |
 | 담당 개발자 | 유원석 (You Won Sock) |
 | GitHub | [youwonsock](https://github.com/youwonsock) |
@@ -30,16 +30,16 @@ Unreal Engine 5의 Gameplay Ability System(GAS)을 기반으로 캐릭터 액션
 | 시연 영상 | [YouTube](https://www.youtube.com/watch?v=iBa4doPBSXI) |
 | 실행 파일 | [Google Drive](https://drive.google.com/file/d/1tmAbgV77TfjLUCJOEMOyjTgP3fa2sdRQ/view?usp=drive_link) |
 
-## 팀 구성과 담당
+## 팀 구성과 역할
 
-아래 표는 `Source/` 파일별 커밋 작성자를 기준으로 정리했습니다. 이 문서의 [담당 기능 상세](#담당-기능-상세)는 첫 줄의 제 담당 영역만 다룹니다.
+4명이 아래처럼 나눠 맡았습니다. 이 문서의 [담당 기능 상세](#담당-기능-상세)는 그중 제가 맡은 부분만 다룹니다.
 
-| 담당자 | 주요 영역 | 대표 코드 |
-| --- | --- | --- |
-| **본인** | 플레이어, 캐릭터 Ability, 입력-Ability 연결, ASC·AttributeSet·Effect Actor, 퀘스트 상태 | `BTS_Player`, `BTS_Character*` Ability, `BTS_InputComponent`, `BTS_AttributeSet` |
-| 팀원 A | 적 AI와 Behavior Tree, C4·맵 오브젝트 | `BTSAIController`, `BTSEnemyBase`, `BTS_C4` |
-| 팀원 B | 아이템·무기·발사체, 무기 Ability, 인벤토리와 아이템 UI | `BTS_Weapon`, `BTS_GA_Weapon_Shoot`, `BTS_Item`, `BTS_InventoryComponent` |
-| 팀원 C | HUD와 위젯, 인벤토리 UI | `BTS_PlayerHUD`, `BTS_OverlayWidgetController` |
+| 담당 | 영역 |
+| --- | --- |
+| **본인** | 플레이어 이동·조준·파쿠르·근접 공격, 입력-Ability 연결, Ability System·Attribute·Gameplay Effect, 퀘스트 상태 |
+| 팀원 A | 적 AI와 Behavior Tree, C4·맵 오브젝트 |
+| 팀원 B | 아이템·무기·발사체, 무기 Ability, 인벤토리와 아이템 UI |
+| 팀원 C | HUD와 위젯, 인벤토리 UI |
 
 ## 프로젝트 요약
 
@@ -182,8 +182,6 @@ for (FGameplayAbilitySpec& AbilitySpec : GetActivatableAbilities())
 - ADS Ability가 캐릭터의 조준 가능 상태를 확인한 뒤 Blueprint 카메라·UI 연출을 실행합니다.
 - Melee Attack Ability는 `CommitAbility`가 성공한 뒤에만 공격을 시작하고, 입력을 떼면 취소 경로로 정리합니다.
 - Sprint·Slide·Mantle 실행 중에는 조준 가능 상태를 바꿔, 함께 실행되면 안 되는 행동을 막습니다.
-
-사격과 재장전은 팀원이 무기 쪽 Ability(`BTS_GA_Weapon_Shoot` 등)로 구현했습니다. 캐릭터 쪽 `BTS_CharacterShoot`와 `BTS_CharacterReload`는 입력을 받는 틀만 있고 무기 호출은 연결하지 않았습니다.
 
 ![조준 상태로 전환하는 장면](https://github.com/youwonsock/Unreal_Team_Portfolio/assets/46276141/cc2e49ec-20d3-4e13-88b8-2d24399e2191)
 
